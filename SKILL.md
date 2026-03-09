@@ -1,6 +1,11 @@
 ---
 name: study-buddy
 description: AI-powered learning companion for creating personalized study plans, tracking progress, and providing feedback. Use when user wants to start learning something new, create a study plan, track learning progress, get study reminders, or receive learning feedback. Triggers include "帮我制定学习计划", "我要学XX", "追踪我的学习进度", "学习打卡", "study plan", "learn programming", "track my progress".
+openclaw:
+  permissions:
+    filesystem: true
+  requires:
+    python: ">=3.8"
 ---
 
 # Study Buddy - 智能学习伴侣
@@ -16,6 +21,27 @@ description: AI-powered learning companion for creating personalized study plans
 5. **学习报告** - 生成周期性学习总结和评级
 6. **错题本** - 记录、复习、掌握错题
 7. **反馈建议** - 基于数据给出个性化建议
+
+## 🔒 安全说明
+
+### 权限声明
+- **文件系统访问**: 需要读写本地 JSON 文件，存储学习档案、计划、打卡记录和错题本
+- **Python 环境**: 需要 Python 3.8+ 运行环境
+- **数据处理**: 仅在本地处理用户学习数据，不发送到外部服务
+
+### 安全边界
+- ✅ 纯本地数据处理，不连接外部 API
+- ✅ 使用标准 Python 库 (`json`, `os`, `datetime` 等)
+- ✅ 数据存储在用户主目录 `~/.study-buddy/` 下
+- ✅ 代码开源可审计
+- ❌ 不访问网络资源
+- ❌ 不执行特权操作
+- ❌ 不收集用户隐私信息
+
+### 隐私保护
+- 所有学习数据存储在 `~/.study-buddy/` 目录
+- 不收集身份信息或学习内容到外部
+- 用户完全控制数据删除和导出
 
 ## 命令入口
 
