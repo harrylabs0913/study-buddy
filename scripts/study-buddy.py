@@ -41,56 +41,71 @@ def save_profile(profile):
 
 
 def cmd_start():
-    """开始学习之旅 - 交互式收集学习背景"""
-    print("🎯 欢迎使用 Study Buddy - 你的智能学习伴侣！")
+    """开始学习之旅 - 交互式收集学习背景（家长视角）"""
+    print("🎯 欢迎使用 Study Buddy - 中小学家长学习陪伴助手！")
     print("=" * 50)
+    print("\n👨‍👩‍👧 本工具帮助家长科学管理孩子的学习过程")
+    print("   让我们一起为孩子建立学习档案...")
     
     profile = load_profile()
     if profile:
-        print(f"\n📋 发现已有学习档案：{profile.get('subject', '未设置')}")
+        print(f"\n📋 发现已有学习档案：{profile.get('student_name', '孩子')} - {profile.get('subject', '未设置')}")
         overwrite = input("是否重新设置？(y/N): ").strip().lower()
         if overwrite != 'y':
             print("保持现有设置。使用 /study-buddy today 查看今日任务。")
             return
     
-    print("\n让我们先了解一下你的学习背景...")
+    print("\n请回答以下问题，为孩子创建学习档案：")
     
     # 收集学习背景
-    subject = input("\n1. 你想学习什么？（如：Python编程、英语口语、吉他）: ").strip()
+    student_name = input("\n1. 孩子姓名（昵称也可）: ").strip()
     
-    print("\n2. 你的学习目标是什么？")
-    print("   a) 兴趣爱好，随便学学")
-    print("   b) 工作需要，提升技能")
-    print("   c) 考试/认证，有明确 deadline")
-    print("   d) 转行/求职，系统学习")
-    goal_type = input("请选择 (a/b/c/d): ").strip().lower()
+    print("\n2. 当前学段：")
+    print("   a) 小学高年级（4-6年级）")
+    print("   b) 初中")
+    print("   c) 高中")
+    grade_level = input("请选择 (a/b/c): ").strip().lower()
     
-    print("\n3. 你目前的基础如何？")
-    print("   a) 完全零基础")
-    print("   b) 了解一些基础概念")
-    print("   c) 有一定经验，想进阶")
-    print("   d) 经验丰富，追求精通")
+    subject = input("\n3. 主要学习科目（如：数学、英语、物理）: ").strip()
+    
+    print("\n4. 孩子目前的基础水平：")
+    print("   a) 基础薄弱，需要补基础")
+    print("   b) 中等水平，稳步提升")
+    print("   c) 基础较好，追求拔高")
+    print("   d) 成绩优秀，冲刺竞赛/高分")
     level = input("请选择 (a/b/c/d): ").strip().lower()
     
-    daily_time = input("\n4. 每天能投入多少时间学习？（如：30分钟、1小时）: ").strip()
+    daily_time = input("\n5. 每天计划投入多少时间学习该科目？（如：30分钟、1小时）: ").strip()
     
-    print("\n5. 你偏好哪种学习方式？")
-    print("   a) 看视频教程")
-    print("   b) 阅读文档/书籍")
-    print("   c) 动手实践项目")
+    print("\n6. 孩子偏好哪种学习方式？")
+    print("   a) 看视频/网课")
+    print("   b) 阅读教材/参考书")
+    print("   c) 做题练习")
     print("   d) 混合方式")
     learning_style = input("请选择 (a/b/c/d): ").strip().lower()
     
-    deadline = input("\n6. 有完成目标的时间节点吗？（如：2026-06-01，或直接回车表示无）: ").strip()
+    print("\n7. 学习目标类型：")
+    print("   a) 培养兴趣，养成习惯")
+    print("   b) 巩固基础，稳步提升")
+    print("   c) 应对考试，冲刺提分")
+    print("   d) 竞赛准备，深度拓展")
+    goal_type = input("请选择 (a/b/c/d): ").strip().lower()
+    
+    deadline = input("\n8. 有重要时间节点吗？（如：期中考试2026-04-15，或直接回车）: ").strip()
+    
+    parent_notes = input("\n9. 家长备注（可选，如孩子特点、注意事项）: ").strip()
     
     # 构建档案
     profile = {
+        "student_name": student_name,
+        "grade_level": grade_level,
         "subject": subject,
-        "goal_type": goal_type,
         "level": level,
         "daily_time": daily_time,
         "learning_style": learning_style,
+        "goal_type": goal_type,
         "deadline": deadline if deadline else None,
+        "parent_notes": parent_notes if parent_notes else None,
         "created_at": datetime.now().isoformat(),
         "updated_at": datetime.now().isoformat()
     }
@@ -99,57 +114,74 @@ def cmd_start():
     
     print("\n" + "=" * 50)
     print("✅ 学习档案已创建！")
-    print(f"\n📚 学习主题: {subject}")
-    print(f"⏱️  每日投入: {daily_time}")
-    print(f"🎯 目标类型: {goal_type}")
+    print(f"\n👤 学生: {student_name}")
+    print(f"📚 学习科目: {subject}")
+    print(f"⏱️  每日计划: {daily_time}")
     
     # 生成初始学习计划
-    print("\n📝 正在为你生成学习计划...")
+    print("\n📝 正在生成个性化学习计划...")
     generate_plan(profile)
     
-    print("\n💡 提示：使用 /study-buddy today 查看今日任务")
+    print("\n💡 家长提示：")
+    print("   • 使用 /study-buddy today 查看今日任务")
+    print("   • 建议每天固定时间学习，培养习惯")
+    print("   • 每周使用 report 功能复盘学习情况")
 
 
 def generate_plan(profile):
-    """基于档案生成学习计划"""
+    """基于档案生成学习计划（针对中小学生优化）"""
     plan = {
         "subject": profile["subject"],
+        "student_name": profile.get("student_name", ""),
         "created_at": datetime.now().isoformat(),
         "phases": []
     }
     
     # 根据水平生成不同阶段
-    level_map = {"a": "入门", "b": "基础", "c": "进阶", "d": "精通"}
-    current_level = level_map.get(profile["level"], "入门")
+    level_map = {"a": "基础巩固", "b": "稳步提升", "c": "拔高突破", "d": "冲刺高分"}
+    current_level = level_map.get(profile["level"], "基础巩固")
     
-    # 简单示例：生成3个阶段
+    # 学段映射
+    grade_map = {"a": "小学", "b": "初中", "c": "高中"}
+    grade_text = grade_map.get(profile.get("grade_level", "b"), "中学")
+    
+    # 生成适合中小学生的三阶段计划
     phases = [
         {
-            "name": f"阶段一：{current_level}基础",
+            "name": f"阶段一：{current_level}（适应期）",
             "duration": "2周",
+            "focus": "建立学习习惯，熟悉学习节奏",
             "tasks": [
-                f"了解{profile['subject']}的基本概念",
-                "完成第一个Hello World",
-                "建立学习习惯"
-            ]
+                f"每天固定时间学习{profile['subject']}，时长{profile.get('daily_time', '30分钟')}",
+                "完成基础概念梳理，建立知识框架",
+                "家长每日陪伴打卡，记录学习情况",
+                "周末回顾本周学习内容，整理笔记"
+            ],
+            "parent_tips": "此阶段重点是培养习惯，不要急于求成，多鼓励少批评"
         },
         {
-            "name": "阶段二：核心技能",
-            "duration": "4周",
+            "name": f"阶段二：系统提升（养成期）",
+            "duration": "4-6周",
+            "focus": "系统学习，稳步提升",
             "tasks": [
-                "学习核心知识点",
-                "完成3-5个练习项目",
-                "整理学习笔记"
-            ]
+                "按计划完成每日学习任务",
+                "建立错题本，记录并定期复习错题",
+                "每周进行一次小测验或练习",
+                "每月生成学习报告，评估进展"
+            ],
+            "parent_tips": "关注错题本，帮助孩子分析错误原因，针对性改进"
         },
         {
-            "name": "阶段三：实践应用",
+            "name": f"阶段三：巩固冲刺（巩固期）",
             "duration": "持续",
+            "focus": "复习巩固，冲刺目标",
             "tasks": [
-                "完成一个完整项目",
-                "复习巩固知识",
-                "探索进阶内容"
-            ]
+                "复习重点难点，查漏补缺",
+                "模拟测试，检验学习效果",
+                "错题二次复习，确保掌握",
+                "调整学习策略，冲刺目标"
+            ],
+            "parent_tips": "考前保持平常心，关注孩子状态，合理安排作息"
         }
     ]
     
@@ -160,22 +192,26 @@ def generate_plan(profile):
     with open(plan_file, 'w', encoding='utf-8') as f:
         json.dump(plan, f, ensure_ascii=False, indent=2)
     
-    print(f"\n📋 学习计划已生成并保存！")
+    print(f"\n📋 {profile.get('student_name', '孩子')}的{profile['subject']}学习计划已生成！")
     print(f"   共 {len(phases)} 个阶段")
     for i, phase in enumerate(phases, 1):
         print(f"   {i}. {phase['name']} ({phase['duration']})")
+        print(f"      重点：{phase['focus']}")
     
     return plan
 
 
 def cmd_today():
-    """查看今日学习任务"""
+    """查看今日学习任务（家长视角）"""
     profile = load_profile()
     if not profile:
         print("⚠️  还没有学习档案。请先运行 /study-buddy start")
         return
     
-    print(f"🌟 今日学习任务 - {profile['subject']}")
+    student_name = profile.get('student_name', '孩子')
+    subject = profile['subject']
+    
+    print(f"🌟 今日学习任务 - {student_name}的{subject}")
     print("=" * 50)
     
     # 获取今天的日期
@@ -186,18 +222,40 @@ def cmd_today():
     if today_log_file.exists():
         with open(today_log_file, 'r', encoding='utf-8') as f:
             log = json.load(f)
-        print(f"\n✅ 今日已学习 {log.get('duration', '未知时长')}")
+        if isinstance(log, list):
+            log = log[-1]
+        print(f"\n✅ 今日已完成学习")
         print(f"   内容: {log.get('content', '无记录')}")
+        print(f"   时长: {log.get('duration', '未记录')}")
     else:
-        print("\n⏳ 今日还未打卡")
+        print(f"\n⏳ {student_name}今日还未打卡")
     
     # 显示建议任务
-    print("\n📋 建议今日任务：")
-    print("   1. 投入 " + profile.get('daily_time', '30分钟') + " 学习")
-    print("   2. 完成一个小目标")
-    print("   3. 记录学习笔记")
+    print(f"\n📋 建议今日任务（{profile.get('daily_time', '30分钟')}）：")
     
-    print("\n💡 使用 /study-buddy checkin \"学习内容\" 打卡")
+    # 根据学习阶段给出不同建议
+    log_files = list(LOGS_DIR.glob("*.json"))
+    total_days = len(log_files)
+    
+    if total_days < 7:
+        print(f"   1. 【适应期】{student_name}刚开始学习，重点培养习惯")
+        print(f"   2. 完成{subject}基础内容复习")
+        print(f"   3. 家长陪伴记录学习情况")
+    elif total_days < 30:
+        print(f"   1. 【养成期】按计划完成{subject}学习任务")
+        print(f"   2. 整理今日学习笔记")
+        print(f"   3. 如有错题，记录到错题本")
+    else:
+        print(f"   1. 【巩固期】{subject}系统复习")
+        print(f"   2. 完成练习/测试")
+        print(f"   3. 复习错题本中的题目")
+    
+    # 连续打卡提示
+    streak = calculate_streak()
+    if streak > 0:
+        print(f"\n🔥 已连续打卡 {streak} 天")
+    
+    print(f"\n💡 打卡命令：/study-buddy checkin \"学习内容\" --duration \"时长\"")
 
 
 def cmd_checkin(content, duration=None):

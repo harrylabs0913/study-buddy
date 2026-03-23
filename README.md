@@ -1,62 +1,70 @@
-# Study Buddy - 智能学习伴侣
+# Study Buddy - 中小学家长学习陪伴助手
 
-> AI-powered learning companion for creating personalized study plans, tracking progress, and providing feedback.
+> 专为中小学生家长设计的智能学习管理工具，帮助家长科学规划孩子学习、追踪学习进度、管理错题、生成学习报告。
 
-一个轻量级的命令行学习管理工具，帮你制定学习计划、追踪进度、管理错题本。
+## 🎯 产品定位
+
+**不做学科教学，专注学习管理**
+
+Study Buddy 是家长辅导孩子学习的得力助手，帮助建立良好的学习习惯，记录成长轨迹，让学习过程可视化、可追踪、可复盘。
+
+**核心用户**：小学高年级至高中学生家长
 
 ## ✨ 核心特性
 
-- 📋 **学习档案** - 交互式收集学习目标、时间、水平、偏好
-- 📅 **学习计划** - 自动生成三阶段学习计划（入门→核心→实践）
-- ✅ **每日打卡** - 记录学习时长和内容，追踪连续打卡
-- 📊 **进度统计** - 学习天数、连续打卡、可视化进度条
-- 📈 **学习报告** - 生成评级报告，评估学习阶段
-- 📝 **错题本** - 添加、复习、标记掌握错题
-- 💡 **反馈建议** - 基于学习数据提供个性化建议
+| 功能 | 说明 | 家长价值 |
+|------|------|----------|
+| 📋 **学习档案** | 为孩子建立专属学习档案 | 全面了解孩子学习背景 |
+| 📅 **学习计划** | 自动生成三阶段计划 | 科学规划，循序渐进 |
+| ✅ **每日打卡** | 记录学习内容和时长 | 培养坚持习惯，可视化努力 |
+| 📊 **进度统计** | 学习天数、连续打卡、周月统计 | 掌握孩子学习规律 |
+| 📈 **学习报告** | 周期性生成评级报告 | 阶段性复盘，调整策略 |
+| 📝 **错题本** | 按学科分类管理错题 | 针对性复习，追踪掌握程度 |
+| 💡 **学习建议** | 基于数据给出个性化建议 | 获得科学辅导指导 |
 
 ## 🚀 快速开始
 
-### 安装
+### 安装要求
 
 ```bash
-# 克隆或下载到本地
-cd ~/.openclaw/workspace/skills/study-buddy
-
-# 确保有 Python 3
+# 确保有 Python 3.8+
 python3 --version
+
+# 进入 skill 目录
+cd ~/.openclaw/workspace/study-buddy
 ```
 
-### 使用
+### 家长使用指南
 
 ```bash
-# 1. 开始学习之旅（交互式创建档案）
+# 1️⃣ 为孩子创建学习档案
 python3 scripts/study-buddy.py start
 
-# 2. 查看今日学习任务
+# 2️⃣ 查看今日学习任务
 python3 scripts/study-buddy.py today
 
-# 3. 学习打卡
-python3 scripts/study-buddy.py checkin "学习了Python列表操作" --duration "45分钟"
+# 3️⃣ 孩子学习后打卡记录
+python3 scripts/study-buddy.py checkin "完成数学作业第3章" --duration "45分钟"
 
-# 4. 查看学习进度
+# 4️⃣ 查看学习进度统计
 python3 scripts/study-buddy.py progress
 
-# 5. 查看学习计划
+# 5️⃣ 查看学习计划
 python3 scripts/study-buddy.py plan
 
-# 6. 生成学习报告
+# 6️⃣ 生成学习周报/月报
 python3 scripts/study-buddy.py report
 
-# 7. 错题本管理
-python3 scripts/study-buddy.py wrong add "二次函数求根错误"
+# 7️⃣ 错题本管理
+python3 scripts/study-buddy.py wrong add "二次函数求根公式应用错误" --subject "数学"
 python3 scripts/study-buddy.py wrong list
 python3 scripts/study-buddy.py wrong review "错题ID"
 python3 scripts/study-buddy.py wrong master "错题ID"
 
-# 8. 获取反馈建议
+# 8️⃣ 获取学习建议
 python3 scripts/study-buddy.py feedback
 
-# 9. 查看数据位置
+# 9️⃣ 查看数据存储位置
 python3 scripts/study-buddy.py data
 ```
 
@@ -78,9 +86,20 @@ python3 scripts/study-buddy.py data
 
 ## 🎯 目标用户
 
-- 高中生及家长
-- 自学者
-- 需要系统学习规划的学习者
+### 核心用户
+- 👨‍👩‍👧 小学高年级至高中学生家长
+
+### 适用场景
+- 📚 制定学期/假期学习计划
+- ⏰ 每日学习打卡和时长记录
+- 📊 定期查看学习进度和习惯养成
+- 📝 整理各学科错题，追踪掌握程度
+- 📈 阶段性复盘，调整学习策略
+
+### 使用建议
+- 建议家长与孩子共同使用，培养自主学习能力
+- 适合作为学校教育的补充，而非替代
+- 数据本地存储，家长完全掌控
 
 ## 🛡️ 安全边界
 
