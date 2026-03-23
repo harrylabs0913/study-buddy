@@ -26,9 +26,10 @@ def run_command(cmd):
 def test_help():
     """测试 help 命令"""
     print("=== 测试 help ===")
-    success, stdout, stderr = run_command("python3 scripts/study-buddy.py --help")
-    if success and "usage:" in stdout:
-        print("✅ help 正常")
+    # 测试 help 子命令
+    success, stdout, stderr = run_command("python3 scripts/study-buddy.py help")
+    if success and "Study Buddy" in stdout:
+        print("✅ help 子命令正常")
         return True
     else:
         print(f"❌ help 失败: {stderr}")

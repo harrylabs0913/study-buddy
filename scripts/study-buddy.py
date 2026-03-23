@@ -40,6 +40,35 @@ def save_profile(profile):
         json.dump(profile, f, ensure_ascii=False, indent=2)
 
 
+def cmd_help():
+    """显示详细帮助信息"""
+    print("""
+📚 Study Buddy - 中小学家长学习陪伴助手
+==================================================
+
+核心命令：
+  start              初始化学习档案（家长视角交互设置）
+  today              查看今日学习任务
+  checkin "内容"     学习打卡（记录学习内容和时长）
+  plan               查看学习计划详情
+  progress           查看学习进度统计
+  report             生成学习周报
+  wrong              错题本管理（add/list/review/master）
+  feedback           获取学习反馈建议
+  data               查看数据存储位置
+  help               显示本帮助信息
+
+常用示例：
+  python3 scripts/study-buddy.py start
+  python3 scripts/study-buddy.py today
+  python3 scripts/study-buddy.py checkin "完成数学作业" --duration "45分钟"
+  python3 scripts/study-buddy.py wrong add "二次函数求根错误" --subject "数学"
+  python3 scripts/study-buddy.py report
+
+数据存储：~/.study-buddy/
+    """)
+
+
 def cmd_start():
     """开始学习之旅 - 交互式收集学习背景（家长视角）"""
     print("🎯 欢迎使用 Study Buddy - 中小学家长学习陪伴助手！")
@@ -255,6 +284,21 @@ def cmd_today():
     if streak > 0:
         print(f"\n🔥 已连续打卡 {streak} 天")
     
+    # 明日重点建议
+    print(f"\n📌 明日重点建议：")
+    if total_days < 3:
+        print(f"   • 继续保持每日学习习惯，哪怕只有15分钟")
+        print(f"   • 关注{student_name}的学习状态，及时鼓励")
+    elif total_days < 7:
+        print(f"   • 本周目标：连续打卡7天，建立稳定节奏")
+        print(f"   • 周末可回顾本周学习内容，整理笔记")
+    elif total_days < 30:
+        print(f"   • 养成期关键：保持节奏，不要中断")
+        print(f"   • 建议每周复习一次错题本")
+    else:
+        print(f"   • 巩固期：定期测试，查漏补缺")
+        print(f"   • 关注{profile.get('deadline', '重要节点')}的进度")
+    
     print(f"\n💡 打卡命令：/study-buddy checkin \"学习内容\" --duration \"时长\"")
 
 
@@ -358,6 +402,29 @@ def cmd_progress():
     
     # 简单进度条
     print(f"\n⏳ 学习进度: {'█' * min(total_days, 20)}{'░' * (20 - min(total_days, 20))} {total_days}天")
+    
+    # 阶段提示
+    print(f"\n📍 当前阶段：")
+    if total_days < 7:
+        print(f"   【适应期】重点：培养学习习惯，建立每日节奏")
+        print(f"   建议：固定学习时间，哪怕只有15分钟，关键是坚持")
+    elif total_days < 30:
+        print(f"   【养成期】重点：巩固学习方法，形成稳定节奏")
+        print(f"   建议：保持每日学习，开始整理笔记和错题")
+    else:
+        print(f"   【巩固期】重点：系统复习，查漏补缺")
+        print(f"   建议：定期回顾错题，进行阶段性测试")
+    
+    # 家长提示
+    print(f"\n👨‍👩‍👧 家长提示：")
+    if streak >= 7:
+        print(f"   太棒了！已连续打卡{streak}天，请继续保持！")
+    elif streak >= 3:
+        print(f"   不错！已连续{streak}天，再坚持几天就能养成习惯！")
+    elif total_days == 0:
+        print(f"   还没有学习记录，建议今天开始第一次打卡！")
+    else:
+        print(f"   学习节奏需要保持，建议固定每日学习时间")
 
 
 def cmd_feedback():
@@ -745,6 +812,9 @@ def main():
     
     subparsers = parser.add_subparsers(dest='command', help='可用命令')
     
+    # help 命令
+    subparsers.add_parser('help', help='显示详细帮助信息')
+    
     # start 命令
     subparsers.add_parser('start', help='开始学习之旅（交互式设置）')
     
@@ -793,7 +863,9 @@ def main():
     
     args = parser.parse_args()
     
-    if args.command == 'start':
+    if args.command == 'help':
+        cmd_help()
+    elif args.command == 'start':
         cmd_start()
     elif args.command == 'today':
         cmd_today()

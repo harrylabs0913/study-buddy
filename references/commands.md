@@ -13,6 +13,7 @@
 | `wrong` | 错题本管理 | P0 | ✅ 已实现 |
 | `feedback` | 获取反馈建议 | P1 | ✅ 已实现 |
 | `data` | 查看数据位置 | - | ✅ 已实现 |
+| `help` | 显示详细帮助 | - | ✅ 已实现 |
 
 ---
 
@@ -100,6 +101,11 @@ python3 scripts/study-buddy.py checkin "完成数学作业第3章" --duration "4
 
 ### `python3 scripts/study-buddy.py data`
 查看数据存储位置。
+
+---
+
+### `python3 scripts/study-buddy.py help`
+显示详细帮助信息，包括所有命令和示例。
 
 ---
 
