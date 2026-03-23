@@ -18,18 +18,18 @@
 
 ## 详细说明
 
-### `/study-buddy start`
+### `python3 scripts/study-buddy.py start`
 交互式初始化学习档案，**专为家长设计**。
 
 **收集的信息：**
 - 孩子姓名（昵称也可）
 - 当前学段（小学/初中/高中）
-- 主要学习科目（数学/英语/物理等）
+- 主要学习科目
 - 基础水平（基础薄弱/中等/较好/优秀）
 - 每日计划学习时间
-- 偏好学习方式（视频/阅读/做题/混合）
-- 学习目标类型（培养兴趣/巩固基础/冲刺提分/竞赛准备）
-- 重要时间节点（如：期中考试日期）
+- 偏好学习方式
+- 学习目标类型
+- 重要时间节点
 - 家长备注（可选）
 
 **输出：**
@@ -38,8 +38,8 @@
 
 ---
 
-### `/study-buddy plan`
-查看学习计划详情，包括各阶段任务和当前所处阶段。
+### `python3 scripts/study-buddy.py plan`
+查看学习计划详情。
 
 **显示内容：**
 - 计划创建时间
@@ -48,39 +48,25 @@
   - 阶段一：适应期（基础巩固）
   - 阶段二：养成期（稳步提升）
   - 阶段三：巩固期（拔高突破）
-- 当前阶段标记
 
 ---
 
-### `/study-buddy today`
+### `python3 scripts/study-buddy.py today`
 查看今日学习任务和打卡状态。
 
-**显示内容：**
-- 今日是否已打卡
-- 今日学习内容（如有）
-- 建议任务列表
-
 ---
 
-### `/study-buddy checkin "内容" [--duration "时长"]`
+### `python3 scripts/study-buddy.py checkin "内容" [--duration "时长"]`
 记录学习情况。
-
-**参数：**
-- `content`: 学习内容描述（必填）
-- `--duration` / `-d`: 学习时长（可选，如：30分钟、1小时）
 
 **示例：**
 ```bash
-/study-buddy checkin "完成数学作业第3章" --duration "45分钟"
+python3 scripts/study-buddy.py checkin "完成数学作业第3章" --duration "45分钟"
 ```
-
-**输出：**
-- 确认打卡成功
-- 连续打卡天数统计
 
 ---
 
-### `/study-buddy progress`
+### `python3 scripts/study-buddy.py progress`
 查看学习进度统计。
 
 **显示内容：**
@@ -88,80 +74,32 @@
 - 本周学习天数
 - 连续打卡天数
 - 最近学习记录
-- 可视化进度条
 
 ---
 
-### `/study-buddy report`
-生成正式的学习报告，包含评级和目标建议。
-
-**显示内容：**
-- 学习概况（累计天数、连续打卡、本周/本月）
-- 学习评级（卓越/优秀/良好/进步/起步）
-- 阶段评估（适应期/养成期/巩固期）
-- 下周目标建议
-- 报告保存位置
-
-**评级标准：**
-- 🌟 卓越：连续打卡 ≥30天
-- ⭐ 优秀：连续打卡 ≥14天
-- 👍 良好：连续打卡 ≥7天
-- ✨ 进步：连续打卡 ≥3天
-- 🌱 起步：有学习记录但不足3天
+### `python3 scripts/study-buddy.py report`
+生成学习报告。
 
 ---
 
-### `/study-buddy wrong [action] [content]`
-错题本管理，支持添加、查看、复习、标记掌握。
+### `python3 scripts/study-buddy.py wrong [action] [content]`
+错题本管理。
 
 **子命令：**
-
-#### `wrong add "错题内容" [--subject "学科"]`
-添加错题到错题本。
-
-**示例：**
-```bash
-/study-buddy wrong add "二次函数求根公式应用错误" --subject "数学"
-```
-
-#### `wrong list`
-列出错题本中的所有题目，按掌握状态分组。
-
-**显示：**
-- 待复习题目（最近5题）
-- 已掌握题目数量
-- 复习次数统计
-
-#### `wrong review "错题ID"`
-记录错题复习，增加复习计数。
-
-#### `wrong master "错题ID"`
-标记错题为已掌握。
+- `wrong add "内容" [--subject "学科"]` - 添加错题
+- `wrong list` - 列出错题
+- `wrong review "ID"` - 记录复习
+- `wrong master "ID"` - 标记掌握
 
 ---
 
-### `/study-buddy feedback`
-获取个性化学习反馈和建议。
-
-**基于：**
-- 连续打卡天数
-- 总学习天数
-- 用户偏好设置
-
-**输出：**
-- 鼓励/建议信息
-- 基于学习风格的推荐
-- 下一步行动建议
+### `python3 scripts/study-buddy.py feedback`
+获取反馈建议。
 
 ---
 
-### `/study-buddy data`
+### `python3 scripts/study-buddy.py data`
 查看数据存储位置。
-
-**显示：**
-- 数据目录路径
-- 各文件状态
-- 统计数据
 
 ---
 
@@ -169,13 +107,10 @@
 
 ```
 ~/.study-buddy/
-├── profile.json          # 学习档案（含学生姓名、学段、家长备注）
+├── profile.json          # 学习档案
 ├── plans/                # 学习计划
-│   └── plan_YYYYMMDD.json
 ├── logs/                 # 学习日志
-│   └── YYYY-MM-DD.json
 ├── wrong_questions/      # 错题本
-│   └── wrong_questions.json
 └── report_YYYYMMDD.json  # 学习报告
 ```
 
@@ -191,33 +126,6 @@
   "goal_type": "b",
   "deadline": "2026-04-15",
   "parent_notes": "需要多鼓励",
-  "created_at": "2026-03-09T11:00:00",
-  "updated_at": "2026-03-09T11:00:00"
+  "created_at": "2026-03-09T11:00:00"
 }
-```
-
-### 日志文件结构
-```json
-{
-  "date": "2026-03-09",
-  "content": "完成数学作业第3章",
-  "duration": "45分钟",
-  "timestamp": "2026-03-09T11:30:00",
-  "subject": "数学"
-}
-```
-
-### 错题本结构
-```json
-[
-  {
-    "id": "20260309113000",
-    "content": "二次函数求根公式应用错误",
-    "subject": "数学",
-    "added_at": "2026-03-09T11:30:00",
-    "review_count": 2,
-    "last_review": "2026-03-10T15:00:00",
-    "mastered": false
-  }
-]
 ```
