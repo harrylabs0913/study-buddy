@@ -43,7 +43,7 @@ def save_profile(profile):
 def cmd_help():
     """显示详细帮助信息"""
     print("""
-📚 Study Buddy - 中小学家长学习陪伴助手
+📚 Study Buddy - 初高中学生家长学习陪伴助手
 ==================================================
 
 核心命令：
@@ -71,7 +71,7 @@ def cmd_help():
 
 def cmd_start():
     """开始学习之旅 - 交互式收集学习背景（家长视角）"""
-    print("🎯 欢迎使用 Study Buddy - 中小学家长学习陪伴助手！")
+    print("🎯 欢迎使用 Study Buddy - 初高中学生家长学习陪伴助手！")
     print("=" * 50)
     print("\n👨‍👩‍👧 本工具帮助家长科学管理孩子的学习过程")
     print("   让我们一起为孩子建立学习档案...")
@@ -90,10 +90,9 @@ def cmd_start():
     student_name = input("\n1. 孩子姓名（昵称也可）: ").strip()
     
     print("\n2. 当前学段：")
-    print("   a) 小学高年级（4-6年级）")
-    print("   b) 初中")
-    print("   c) 高中")
-    grade_level = input("请选择 (a/b/c): ").strip().lower()
+    print("   a) 初中")
+    print("   b) 高中")
+    grade_level = input("请选择 (a/b): ").strip().lower()
     
     subject = input("\n3. 主要学习科目（如：数学、英语、物理）: ").strip()
     
@@ -158,7 +157,7 @@ def cmd_start():
 
 
 def generate_plan(profile):
-    """基于档案生成学习计划（针对中小学生优化）"""
+    """基于档案生成学习计划（针对初高中学生优化）"""
     plan = {
         "subject": profile["subject"],
         "student_name": profile.get("student_name", ""),
@@ -171,10 +170,10 @@ def generate_plan(profile):
     current_level = level_map.get(profile["level"], "基础巩固")
     
     # 学段映射
-    grade_map = {"a": "小学", "b": "初中", "c": "高中"}
-    grade_text = grade_map.get(profile.get("grade_level", "b"), "中学")
+    grade_map = {"a": "初中", "b": "高中"}
+    grade_text = grade_map.get(profile.get("grade_level", "a"), "中学")
     
-    # 生成适合中小学生的三阶段计划
+    # 生成适合初高中学生的三阶段计划
     phases = [
         {
             "name": f"阶段一：{current_level}（适应期）",
@@ -592,6 +591,44 @@ def cmd_report():
     else:
         print("   当前处于：进阶期")
         print("   建议：考虑深入学习或拓展相关领域")
+    
+    # 周学习热力图
+    print(f"\n📅 本周学习热力图")
+    print("-" * 30)
+    week_days_labels = ['一', '二', '三', '四', '五', '六', '日']
+    week_heatmap = []
+    for i in range(7):
+        day_date = week_start + timedelta(days=i)
+        day_file = LOGS_DIR / f"{day_date.strftime('%Y-%m-%d')}.json"
+        if day_file.exists():
+            week_heatmap.append('█')
+        else:
+            week_heatmap.append('░')
+    print(f"   {'  '.join(week_days_labels)}")
+    print(f"   {'  '.join(week_heatmap)}")
+    print(f"   █=已学  ░=未学  本周已学 {week_days}/7 天")
+    
+    # 错题掌握分布
+    print(f"\n📝 错题掌握分布")
+    print("-" * 30)
+    wrong_file = WRONG_DIR / "wrong_questions.json"
+    if wrong_file.exists():
+        with open(wrong_file, 'r', encoding='utf-8') as f:
+            wrong_list = json.load(f)
+        mastered_count = sum(1 for w in wrong_list if w.get('mastered', False))
+        unmastered_count = len(wrong_list) - mastered_count
+        total_wrong = len(wrong_list)
+        
+        if total_wrong > 0:
+            mastered_bar = '●' * mastered_count + '○' * unmastered_count
+            print(f"   {mastered_bar}")
+            print(f"   ● 已掌握: {mastered_count} 题")
+            print(f"   ○ 未掌握: {unmastered_count} 题")
+            print(f"   掌握率: {mastered_count}/{total_wrong} ({mastered_count*100//total_wrong}%)")
+        else:
+            print("   暂无错题记录")
+    else:
+        print("   暂无错题记录")
     
     # 下周目标
     print(f"\n📋 下周目标")
