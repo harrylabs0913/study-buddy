@@ -66,11 +66,15 @@ python3 scripts/study-buddy.py feedback
 
 # 9️⃣ 查看数据存储位置
 python3 scripts/study-buddy.py data
+
+# 可选：隔离演示/测试数据，不碰真实 ~/.study-buddy/
+STUDY_BUDDY_HOME=/tmp/study-buddy-demo python3 scripts/study-buddy.py data
 ```
 
 ## 📁 数据存储
 
-所有数据存储在本地 `~/.study-buddy/` 目录：
+所有数据默认存储在本地 `~/.study-buddy/` 目录，可用
+`STUDY_BUDDY_HOME` 覆盖到临时目录：
 
 ```
 ~/.study-buddy/
@@ -83,6 +87,14 @@ python3 scripts/study-buddy.py data
 │   └── wrong_questions.json
 └── report_YYYYMMDD.json   # 学习报告
 ```
+
+## ✅ 验证
+
+```bash
+python3 scripts/verify.py
+```
+
+验证脚本会使用临时 `STUDY_BUDDY_HOME`，覆盖新用户空档案状态和基础命令，不会污染真实学习数据。
 
 ## 🎯 目标用户
 

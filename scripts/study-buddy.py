@@ -10,8 +10,8 @@ import argparse
 from datetime import datetime, timedelta
 from pathlib import Path
 
-# 数据存储目录
-DATA_DIR = Path.home() / ".study-buddy"
+# 数据存储目录，可通过 STUDY_BUDDY_HOME 隔离测试/演示数据
+DATA_DIR = Path(os.environ.get("STUDY_BUDDY_HOME", "~/.study-buddy")).expanduser()
 PROFILE_FILE = DATA_DIR / "profile.json"
 PLANS_DIR = DATA_DIR / "plans"
 LOGS_DIR = DATA_DIR / "logs"
@@ -20,10 +20,10 @@ WRONG_DIR = DATA_DIR / "wrong_questions"
 
 def init_data_dir():
     """初始化数据目录"""
-    DATA_DIR.mkdir(exist_ok=True)
-    PLANS_DIR.mkdir(exist_ok=True)
-    LOGS_DIR.mkdir(exist_ok=True)
-    WRONG_DIR.mkdir(exist_ok=True)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    PLANS_DIR.mkdir(parents=True, exist_ok=True)
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    WRONG_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def load_profile():
@@ -65,7 +65,7 @@ def cmd_help():
   python3 scripts/study-buddy.py wrong add "二次函数求根错误" --subject "数学"
   python3 scripts/study-buddy.py report
 
-数据存储：~/.study-buddy/
+数据存储：~/.study-buddy/（可用 STUDY_BUDDY_HOME 覆盖）
     """)
 
 

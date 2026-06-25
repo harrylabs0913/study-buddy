@@ -1,7 +1,7 @@
 ---
 name: study-buddy
 description: 初高中学生家长的学习陪伴助手，帮助家长为孩子制定学习计划、追踪学习进度、管理错题本、生成学习报告。适用于家长辅导孩子学习、监督学习进度、记录学习成果。触发词包括"帮我制定学习计划"、"孩子学习打卡"、"查看学习进度"、"记录错题"、"生成学习报告"。
-version: 1.1.1
+version: 1.2.0
 author: jianghaidong
 runtime:
   permissions:
@@ -36,7 +36,7 @@ runtime:
 ### 安全边界
 - ✅ 纯本地数据处理，不连接外部 API
 - ✅ 使用标准 Python 库 (`json`, `os`, `datetime` 等)
-- ✅ 数据存储在用户主目录 `~/.study-buddy/` 下
+- ✅ 数据默认存储在用户主目录 `~/.study-buddy/` 下，可用 `STUDY_BUDDY_HOME` 覆盖
 - ✅ 代码开源可审计
 - ❌ 不访问网络资源
 - ❌ 不执行特权操作
@@ -85,12 +85,27 @@ python3 scripts/study-buddy.py data
 
 ## 数据存储
 
-用户数据存储在: `~/.study-buddy/`
+用户数据默认存储在: `~/.study-buddy/`
+
+测试、演示或共享机器上可以设置隔离目录:
+
+```bash
+STUDY_BUDDY_HOME=/tmp/study-buddy-demo python3 scripts/study-buddy.py data
+```
+
 - `profile.json` - 学习背景档案
 - `plans/` - 学习计划目录
 - `logs/` - 学习记录日志
 - `wrong_questions/` - 错题本
 - `report_YYYYMMDD.json` - 学习报告
+
+## 验证
+
+```bash
+python3 scripts/verify.py
+```
+
+验证脚本会使用临时 `STUDY_BUDDY_HOME`，覆盖新用户空档案状态和基础命令。
 
 ## 家长使用流程
 
